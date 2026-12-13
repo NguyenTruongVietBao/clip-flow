@@ -1,0 +1,5 @@
+{
+  "name": "@clipflow/config",
+  "private": true,
+  "type": "module"
+}
