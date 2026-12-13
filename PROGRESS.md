@@ -29,4 +29,4 @@ P00-T1–T10 hoàn tất. Gate đạt đầy đủ ngày 2026-12-13 (Asia/Saigon
 
 ## Blockers
 
-Gate đã đạt. Workflow GitHub Actions chờ lượt chạy trên GitHub khi repo có remote.
+Gate P00 đã đạt và GitHub Actions xác nhận CI thành công trên nhánh `main` cho commit `b47cca4`. [Lượt chạy CI](https://github.com/NguyenTruongVietBao/clip-flow/actions/runs/49130169724).
