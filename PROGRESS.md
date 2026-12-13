@@ -4,7 +4,7 @@ CURRENT_PHASE: P00
 
 | Phase | Tên                                    | Trạng thái  |
 | ----- | -------------------------------------- | ----------- |
-| P00   | Nền tảng dự án                         | IN_PROGRESS |
+| P00   | Nền tảng dự án                         | DONE        |
 | P01   | Design system & App shell (mock)       | TODO        |
 | P02   | Database & Xác thực                    | TODO        |
 | P03   | Upload & pipeline video                | TODO        |
@@ -18,17 +18,15 @@ CURRENT_PHASE: P00
 
 ## Kế hoạch hiện tại
 
-1. T1 — Tra và ghim phiên bản stable, dựng monorepo.
-2. T2–T3 — Thiết lập Biome, TypeScript, Git hooks và lệnh gốc.
-3. T4–T5 — Thêm Docker Compose, healthcheck và cấu hình môi trường.
-4. T6–T8 — Hoàn thiện health API, trang web song ngữ và schema dùng chung.
-5. T9–T10 — Thêm CI, README và hoàn thiện DECISIONS.md.
-6. Sau từng task, kiểm tra và commit. Chạy toàn bộ Gate trước khi kết luận P00.
+P00-T1–T10 hoàn tất. Gate đạt đầy đủ ngày 2026-12-13 (Asia/Saigon).
 
 ## Quyết định quan trọng
 
-(agent điền)
+- Node.js 26.15.0 LTS, pnpm 12.29.0, Next.js 16.5.1 và React 19.3.1 đã ghim.
+- MinIO và mc build từ mã nguồn upstream đã ghim. Máy kiểm chứng dùng cổng PostgreSQL 15432 trong `.env` local.
+- API và worker dùng TypeScript watch và Node watch. Health kiểm tra PostgreSQL và bucket S3 thực tế.
+- Vitest đạt 7/7. Chrome xác nhận vi/en, giao diện sáng/tối và Swagger UI. CI qua actionlint và các lệnh verify trong container Linux.
 
 ## Blockers
 
-(agent điền)
+Gate đã đạt. Workflow GitHub Actions chờ lượt chạy trên GitHub khi repo có remote.
