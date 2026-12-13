@@ -1,7 +1,9 @@
 # P10 — Hoàn thiện, E2E, triển khai
+
 **Đọc**: SPEC §10. **Mục tiêu**: sẵn sàng phát hành bản demo.
 
 ## Tasks
+
 - **P10-T1** Hiệu năng: Lighthouse mobile cho `/`, `/@:u/video/:id`, `/explore`; `@next/bundle-analyzer`; lazy-load `hls.js`/panel/dialog; `EXPLAIN ANALYZE` mọi truy vấn feed/search, bổ sung index nếu cần.
 - **P10-T2** Bảo mật: rà OWASP Top 10, `pnpm audit`, CSP chặt, HSTS (prod), thử IDOR trên **mọi** endpoint ghi (viết test tự động liệt kê route từ OpenAPI và thử bằng user khác), kiểm tra giới hạn upload và rate limit.
 - **P10-T3** A11y: axe-core trong Playwright cho các trang chính, không còn lỗi `serious/critical`.
@@ -12,10 +14,12 @@
 - **P10-T8** Báo cáo tổng kết cuối (`REPORT.md`): phiên bản, giả định, số liệu Lighthouse, hạn chế đã biết, đề xuất bước tiếp.
 
 ## Gate
+
 ```
 pnpm verify && pnpm test:e2e
 docker compose -f docker-compose.prod.yml up -d --build   # từ máy sạch theo README
 ```
+
 - [ ] CI xanh toàn bộ (lint, typecheck, test, build, e2e).
 - [ ] Lighthouse mobile trang video: Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95.
 - [ ] Test IDOR tự động pass cho mọi endpoint ghi.
