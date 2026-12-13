@@ -13,9 +13,19 @@
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0"
+    "@commitlint/config-conventional": "21.3.0",
+    "vitest": "5.1.2"
   },
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "dev": "turbo run dev worker --env-mode=loose",
+    "build": "turbo run build",
+    "lint": "biome check --error-on-warnings .",
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "node scripts/pending.mjs test:e2e",
+    "db:migrate": "node scripts/pending.mjs db:migrate",
+    "db:seed": "node scripts/pending.mjs db:seed",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   }
 }

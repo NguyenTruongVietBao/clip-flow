@@ -8,5 +8,9 @@
   "devDependencies": {
     "typescript": "6.0.3",
     "@clipflow/config": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
   }
 }
