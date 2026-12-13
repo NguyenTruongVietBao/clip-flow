@@ -1,7 +1,13 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadEnvFile } from 'node:process';
 import type { NextConfig } from 'next';
+import { readWebEnv } from './src/env';
 
-const config: NextConfig = {
-  reactCompiler: true,
-};
+const envFile = resolve(process.cwd(), '../../.env');
+if (existsSync(envFile)) loadEnvFile(envFile);
+readWebEnv();
+
+const config: NextConfig = { reactCompiler: true };
 
 export default config;
