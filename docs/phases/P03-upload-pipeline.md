@@ -1,9 +1,7 @@
 # P03 — Upload & Pipeline video
-
 **Đọc**: SPEC §5 (Video, VideoJob, Hashtag), §6 (Videos), §7, §10. **Mục tiêu**: đăng video và có HLS phát được.
 
 ## Tasks
-
 - **P03-T1** `uploads` module: presigned PUT (video + avatar), ràng buộc content-type/size, throttle.
 - **P03-T2** `videos` module: `upload-url`, `complete` (xác minh object, magic bytes), `GET/PATCH/DELETE /videos/:id` (xóa mềm), quyền sở hữu.
 - **P03-T3** `VideoProcessor`: `ffprobe` (xác thực), transcode HLS theo mẫu SPEC §7 (xử lý nguồn không có audio), thumbnail, upload kết quả với header cache đúng.
@@ -14,13 +12,11 @@
 - **P03-T8** Fixtures test: sinh video mẫu bằng `ffmpeg -f lavfi` (có audio, không audio, 90s, file hỏng, file giả đuôi `.mp4`).
 
 ## Gate
-
 ```
 pnpm verify
 pnpm --filter api test -- video-processor upload-flow     # dùng MinIO thật từ compose
 pnpm --filter web exec playwright test e2e/upload.spec.ts
 ```
-
 - [ ] Video 30s: `READY` trong < 60s, bucket có `master.m3u8`, 2 rendition, thumbnail.
 - [ ] Video 90s, file không phải video, file giả đuôi → bị từ chối, thông báo lỗi rõ.
 - [ ] Nguồn không có audio vẫn ra HLS hợp lệ.

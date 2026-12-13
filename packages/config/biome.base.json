@@ -5,14 +5,29 @@
       "!**/.next",
       "!**/.turbo",
       "!**/dist",
-      "!**/next-env.d.ts"
+      "!**/next-env.d.ts",
+      "!**/*.md"
     ]
   },
-  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },
-  "linter": { "enabled": true },
-  "javascript": {
-    "formatter": { "quoteStyle": "single" },
-    "parser": { "unsafeParameterDecoratorsEnabled": true }
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2
   },
-  "css": { "parser": { "tailwindDirectives": true } }
+  "linter": {
+    "enabled": true
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    },
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }
