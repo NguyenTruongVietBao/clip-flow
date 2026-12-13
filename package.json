@@ -22,7 +22,7 @@
     "build": "turbo run build",
     "lint": "biome check --error-on-warnings .",
     "typecheck": "turbo run typecheck",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "test:e2e": "node scripts/pending.mjs test:e2e",
     "db:migrate": "node scripts/pending.mjs db:migrate",
     "db:seed": "node scripts/pending.mjs db:seed",

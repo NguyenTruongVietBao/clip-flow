@@ -1,1 +1,1 @@
-export const serviceName = 'ClipFlow';
+export { type HealthReport, healthReportSchema } from './health.js';

@@ -1,7 +1,6 @@
+import { type HealthReport, healthReportSchema } from '@clipflow/shared';
 import { Inject, Injectable } from '@nestjs/common';
 import { HealthRepository } from './health.repository.js';
-
-type CheckStatus = 'ok' | 'error';
 
 @Injectable()
 export class HealthService {
@@ -9,15 +8,15 @@ export class HealthService {
     @Inject(HealthRepository) private readonly repository: HealthRepository,
   ) {}
 
-  async check() {
+  async check(): Promise<HealthReport> {
     const [database, storage] = await Promise.allSettled([
       this.repository.checkDatabase(),
       this.repository.checkStorage(),
     ]);
 
-    const db: CheckStatus = database.status === 'fulfilled' ? 'ok' : 'error';
-    const s3: CheckStatus = storage.status === 'fulfilled' ? 'ok' : 'error';
+    const db = database.status === 'fulfilled' ? 'ok' : 'error';
+    const s3 = storage.status === 'fulfilled' ? 'ok' : 'error';
     const status = db === 'ok' && s3 === 'ok' ? 'ok' : 'degraded';
-    return { status, db, s3 };
+    return healthReportSchema.parse({ status, db, s3 });
   }
 }
