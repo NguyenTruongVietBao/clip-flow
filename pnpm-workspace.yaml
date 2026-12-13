@@ -17,6 +17,7 @@ minimumReleaseAgeExclude:
   - "@biomejs/cli-win32-x64@2.6.11"
 
 allowBuilds:
+  "@scarf/scarf": false
   "@biomejs/biome": true
   "@nestjs/core": true
   "@swc/core": true
