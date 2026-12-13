@@ -1,0 +1,16 @@
+{
+  "brand": "ClipFlow",
+  "theme": "Đổi giao diện sáng hoặc tối",
+  "language": "Ngôn ngữ",
+  "languageVi": "Tiếng Việt",
+  "languageEn": "English",
+  "health": {
+    "title": "Trạng thái hệ thống",
+    "api": "API",
+    "db": "Cơ sở dữ liệu",
+    "s3": "Lưu trữ S3",
+    "ok": "Hoạt động",
+    "error": "Gián đoạn",
+    "unknown": "Chưa xác định"
+  }
+}

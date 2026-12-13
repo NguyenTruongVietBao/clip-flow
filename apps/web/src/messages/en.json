@@ -1,0 +1,16 @@
+{
+  "brand": "ClipFlow",
+  "theme": "Switch light or dark theme",
+  "language": "Language",
+  "languageVi": "Tiếng Việt",
+  "languageEn": "English",
+  "health": {
+    "title": "System status",
+    "api": "API",
+    "db": "Database",
+    "s3": "S3 storage",
+    "ok": "Operational",
+    "error": "Unavailable",
+    "unknown": "Unknown"
+  }
+}
