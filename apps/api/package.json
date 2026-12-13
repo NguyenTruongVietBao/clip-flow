@@ -3,11 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/main.ts",
+    "dev": "node --watch dist/main.js",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
-    "worker": "tsx watch src/worker/main.ts"
+    "worker": "node --watch dist/worker/main.js",
+    "watch:api": "tsc -p tsconfig.json --watch --preserveWatchOutput --noEmitOnError"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",
@@ -28,7 +29,6 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "tsx": "4.23.16",
     "typescript": "6.0.3",
     "@clipflow/config": "workspace:*",
     "@types/pg": "8.23.1"

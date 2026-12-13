@@ -9,6 +9,10 @@ const envFile = resolve(process.cwd(), '../../.env');
 if (existsSync(envFile)) loadEnvFile(envFile);
 readWebEnv();
 
-const config: NextConfig = { reactCompiler: true };
+const config: NextConfig = {
+  reactCompiler: true,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+};
 
 export default createNextIntlPlugin()(config);

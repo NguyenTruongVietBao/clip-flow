@@ -2,7 +2,17 @@
   "globalDependencies": [".env"],
   "tasks": {
     "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
-    "worker": { "dependsOn": ["^build"], "cache": false, "persistent": true },
+    "api#dev": { "dependsOn": ["build"], "cache": false, "persistent": true },
+    "api#worker": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "api#watch:api": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
     "build": {
       "dependsOn": ["^build"],
       "env": ["WEB_URL", "API_URL"],
